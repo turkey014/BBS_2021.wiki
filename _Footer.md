@@ -7,29 +7,33 @@
 ## 1.AWSでEC2インスタンスを起動する
 * [チュートリアル: Amazon EC2 Linux インスタンスの開始方法](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
 ### EC2インスタンスの設定
-1. Amazon マシンイメージ
+* 1. Amazon マシンイメージ
 Amazon Linux2 AMI(HVM), SSD Volume Type を選択
 2. インスタンスタイプの選択
-* * t2.micro
+* t2.micro
 3. インスタンスの詳細の設定
-** デフォルト(「自動割り当てIP」が「サブネット設定を使用(有効)」になっていることを確認する。)
+* デフォルト(「自動割り当てIP」が「サブネット設定を使用(有効)」になっていることを確認する。)
 4. ストレージの追加
-** デフォルト(8GB)
+* デフォルト(8GB)
 5. タグの追加
-** お好みで設定
+* お好みで設定
 6. セキュリティグループの設定
-** 「タイプ」が「SSH」の行の「ソース」を「任意の場所」に変更する。
-** 「ルールの追加」を押して行を追加し、「タイプ」は「HTTP」で「ソース」は「任意の場所」に設定する。
+* 「タイプ」が「SSH」の行の「ソース」を「任意の場所」に変更する。
+* 「ルールの追加」を押して行を追加し、「タイプ」は「HTTP」で「ソース」は「任意の場所」に設定する。
 
 ## 2.EC2インスタンスにログインする
 1. お使いの環境に応じてターミナルまたはPowerShellを起動する。（Macならターミナル、WindowsならPowerShell)
-** [ターミナルの開き方](https://support.apple.com/ja-jp/guide/terminal/apd5265185d-f365-44cb-8b09-71a064a42125/mac)
-** [PowerShellのインストール](https://www.microsoft.com/ja-jp/p/powershell/9mz1snwt0n5d?activetab=pivot:overviewtab)
-** [PowerShellの開き方](https://docs.microsoft.com/ja-jp/powershell/scripting/learn/ps101/01-getting-started?view=powershell-7.1)
+* [ターミナルの開き方](https://support.apple.com/ja-jp/guide/terminal/apd5265185d-f365-44cb-8b09-71a064a42125/mac)
+* [PowerShellのインストール](https://www.microsoft.com/ja-jp/p/powershell/9mz1snwt0n5d?activetab=pivot:overviewtab)
+* [PowerShellの開き方](https://docs.microsoft.com/ja-jp/powershell/scripting/learn/ps101/01-getting-started?view=powershell-7.1)
 2. sshコマンドを叩く
-`ssh ec2-user@作成したEC2インスタンスの公開IPアドレス -i ダウンロードしたキーのパス `
+```
+ssh ec2-user@作成したEC2インスタンスの公開IPアドレス -i ダウンロードしたキーのパス 
+```
 * 権限エラー(permission denied ...)が出た場合は、DLしたキーのパスを変更するコマンドを試行してみる。
-`chmod 600 ダウンロードしたキーのパス`
+```
+chmod 600 ダウンロードしたキーのパス
+```
 
 ## 3.EC2インスタンスに必要なものをインストールする
 1. vim (テキストエディタ)
