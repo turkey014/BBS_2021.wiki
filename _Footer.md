@@ -4,8 +4,8 @@
 * PCがある。基本的な操作(クリック、コピー、タイピングなど)や用語(エディタ、コマンド、ファイルなど)がわかる。
 * AWSのアカウントを持っていて使えるクレジットがある。
 
-## 1.AWSでEC2インスタンスを起動する
-* [チュートリアル: Amazon EC2 Linux インスタンスの開始方法](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
+## 1.AWSでEC2インスタンスを起動する  
+[チュートリアル: Amazon EC2 Linux インスタンスの開始方法](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
 ### EC2インスタンスの設定
 1. Amazon マシンイメージ
 * Amazon Linux2 AMI(HVM), SSD Volume Type を選択
