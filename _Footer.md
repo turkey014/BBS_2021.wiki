@@ -7,8 +7,8 @@
 ## 1.AWSでEC2インスタンスを起動する
 * [チュートリアル: Amazon EC2 Linux インスタンスの開始方法](https://docs.aws.amazon.com/ja_jp/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
 ### EC2インスタンスの設定
-* 1. Amazon マシンイメージ
-Amazon Linux2 AMI(HVM), SSD Volume Type を選択
+1. Amazon マシンイメージ
+* Amazon Linux2 AMI(HVM), SSD Volume Type を選択
 2. インスタンスタイプの選択
 * t2.micro
 3. インスタンスの詳細の設定
