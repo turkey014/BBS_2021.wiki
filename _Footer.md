@@ -38,65 +38,85 @@ chmod 600 ダウンロードしたキーのパス
 ## 3.EC2インスタンスに必要なものをインストールする
 1. vim (テキストエディタ)
 コマンドを叩いてインストールする
-`sudo yum install vim -y`
+```
+sudo yum install vim -y
+```
 * vimの簡単な使い方
 vimの起動とファイルの開き方
-`vim 開きたいファイル名`
+```
+vim 開きたいファイル名
+```
 ファイルの編集方法
 iキーを押して挿入モード([INSERT])にすると編集できる。
 カーソルキーでカーソルを移動し、ファイルを編集する。
 エスケープキーを押して、挿入モードを終了する。
 (挿入モードを終了しないとファイルの保存ができないので注意する)
 ファイルを保存して終了する場合は、
-`:wq`
+```
+:wq
+```
 保存しないで終了する場合は、
-`:q`
+```
+:q
+```
 * vim の設定
 編集時、左側に行数を表示する。
 設定ファイルを開く。
-`vim ~/.vimrc`
+```
+vim ~/.vimrc
+```
 行数を表示するための1行を追記する。
-`set number`
+```
+set number
+```
 
 2. screen (便利なツール)
 コマンドを叩いてインストールする
-`sudo yum install screen -y`
+```
+sudo yum install screen -y
+```
 * screenの簡単な使い方
 起動する
-`screen`
+```
+screen
+```
 新しいウインドウを開く
 Ctrl + a の直後に cキー
 2つ以上ウインドウを開いているとき、
 Ctrl + a の直後に nキーで次のウインドウへ移動
 Ctrl + a の直後に pキーで前のウインドウへ移動
 ウインドウを閉じる
-`exit`
+```
+exit
+```
 
 3. docker (仮想的な環境を簡単に作れる便利なツール)
 dockerのインストール～自動起動化コマンド
-`
+```
 sudo yum install -y docker
 sudo systemctl start docker
 sudo systemctl enable docker
 sudo usermod -a -G docker ec2-user
-`
+```
 上の作業を完了した後は、反映させるために一度シェルを終了させる必要がある。
 sshを一度ログアウトしてもう一度ログインする。
 
 4. docker-compose (dockerを簡単に扱うための便利なツール)
 インストールコマンド
-`
+```
 sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
-`
+```
 インストールしてあるか確認する
-`
+```
 docker-compose -v
-`
+```
 docker-composeを使うために設定ファイルであるdocker-compose.yml を設定する。
-`vim docker-compose.yml`
+```
+vim docker-compose.yml
+```
 とりあえず今は起動確認のための中身を書く。詳しい設定は後ほど。
-`
+```
 version: "3"
 
 services:
@@ -104,9 +124,11 @@ services:
     image: nginx:latest
     ports:
       - 80:80
-`
+```
 docker-composeを起動する
-`docker-compose up`
+```
+docker-compose up
+```
 ウェブブラウザを立ち上げ、EC2インスタンスのIPアドレスに接続する。
 Welcome to nginx！ の画面がでることを確認する。
 docker-composeを停止する
@@ -114,15 +136,15 @@ docker-composeを起動したウインドウで Ctrl + c
 
 5. nginx (Webサーバー)
 設定ファイル用のディレクトリを作成する
-`
+```
 mkdir nginx
 mkdir nginx/conf.d
-`
+```
 とりあえずの中身を書く。詳しい設定は後ほど。
-`
+```
 vim nginx/conf.d/default.conf
-`
-`
+```
+```
 server {
     listen       0.0.0.0:80;
     server_name  _;
@@ -130,22 +152,22 @@ server {
 
     root /var/www/public;
 }
-`
+```
 Webページを配信するためのファイルを置くディレクトリを作成する
-`
+```
 mkdir public
 mkdir public/image
-`
+```
 
 ## 4.各種設定ファイルの記述
 1. Dockerfileの作成と設定
 dockerコンテナ内の環境をカスタマイズしていくため，独自にイメージをビルドし，コンテナを作成する。
 Dockerfileの作成（カレントディレクトリに作成）
-`
+```
 vim Dockerfile
-`
+```
 Dockerfileの中身
-`
+```
 FROM php:8.0-fpm-alpine AS php
 RUN apk add -U --no-cache curl-dev
 RUN docker-php-ext-install curl
@@ -159,19 +181,19 @@ RUN docker-php-ext-install pdo_mysql
 RUN install -o www-data -g www-data -d /var/www/public/image
 
 RUN echo -e "post_max_size = 5M\nupload_max_filesize = 5M" >> ${PHP_INI_DIR}/php.ini
-`
+```
 Dockerfileを編集した後は、設定を反映させるためのコマンドを実行
 (docker-compose up している場合は一度終了してから)
-`
+```
 docker-compose build
-`
+```
 
 2. docker-compose.ymlの設定
-`
+```
 vim docker-compose.yml
-`
+```
 中身
-`
+```
 version: "3"
 
 services:
@@ -213,14 +235,14 @@ volumes:
     driver: local
   mysql:
     driver: local
-`
+```
 
 3. nginxの設定
-`
+```
 vim nginx/conf.d/default.conf
-`
+```
 中身
-`
+```
 server {
     listen       0.0.0.0:80;
     server_name  _;
@@ -236,38 +258,38 @@ server {
         include       fastcgi_params;
     }
 }
-`
+```
 
 ## 5.データベースの設定
 dockerコンテナ内のmysqlサーバーにmysqlコマンドで接続する場合は，以下のコマンドを実行する
-`
+```
 docker exec -it mysql mysql BBS_2021
-`
+```
 中身
-`
+```
 CREATE TABLE `bbs_entries` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `body` TEXT NOT NULL,
     `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP
 );
-`
+```
 画像を保存するために追加
-`
+```
 ALTER TABLE `bbs_entries` ADD COLUMN image_filename TEXT DEFAULT NULL;
-`
+```
 
 ## 6.ソースコード
 publicにbbs.php、editform.phpの2つのファイルを作成
 bbs.php(メインのページ)を作成
-`
+```
 vim public/bbs.php
-`
+```
 中身
 (URL)
 editform.php(投稿した内容を編集するページ）を作成
-`
+```
 vim public/editform.php
-`
+```
 中身
 (URL)
 
