@@ -167,21 +167,8 @@ mkdir public/image
 vim Dockerfile
 ```
   Dockerfileの中身  
-```
-FROM php:8.0-fpm-alpine AS php
-RUN apk add -U --no-cache curl-dev
-RUN docker-php-ext-install curl
-RUN apk add autoconf g++ make
-RUN pecl install apcu && docker-php-ext-enable apcu
+  (URL)  
 
-RUN docker-php-ext-install exif
-
-RUN docker-php-ext-install pdo_mysql
-
-RUN install -o www-data -g www-data -d /var/www/public/image
-
-RUN echo -e "post_max_size = 5M\nupload_max_filesize = 5M" >> ${PHP_INI_DIR}/php.ini
-```
   Dockerfileを編集した後は、設定を反映させるためのコマンドを実行  
   (docker-compose up している場合は一度終了してから)  
 ```
@@ -193,72 +180,14 @@ docker-compose build
 vim docker-compose.yml
 ```
   中身
-```
-version: "3"
-
-services:
-  web:
-    image: nginx:latest
-    ports:
-      - 80:80
-    volumes:
-      - ./nginx/conf.d/:/etc/nginx/conf.d/
-      - ./public/:/var/www/public/
-      - image:/var/www/public/image/
-    depends_on:
-      - php
-  php:
-    container_name: php
-    build:
-      context: .
-      target: php
-    volumes:
-      - ./public/:/var/www/public/
-      - image:/var/www/public/image/
-  mysql:
-    container_name: mysql
-    image: mysql:5.7
-    environment:
-      MYSQL_DATABASE: BBS_2021
-      MYSQL_ALLOW_EMPTY_PASSWORD: 1
-      TZ: Asia/Tokyo
-    volumes:
-      - mysql:/var/lib/mysql
-    command: >
-      mysqld
-      --character-set-server=utf8mb4
-      --collation-server=utf8mb4_unicode_ci
-      --max_allowed_packet=4MB
-
-volumes:
-  image:
-    driver: local
-  mysql:
-    driver: local
-```
+  (URL)https://github.com/turkey014/BBS_2021/blob/main/docker-compose.yml
 
 3. nginxの設定
 ```
 vim nginx/conf.d/default.conf
 ```
   中身  
-```
-server {
-    listen       0.0.0.0:80;
-    server_name  _;
-    charset      utf-8;
-    client_max_body_size 6M;
-
-    root /var/www/public;
-
-    location ~ \.php$ {
-        fastcgi_pass  php:9000;
-        fastcgi_index index.php;
-        fastcgi_param SCRIPT_FILENAME  $document_root$fastcgi_script_name;
-        include       fastcgi_params;
-    }
-}
-```
+  (URL)
 
 ## 5.データベースの設定
   dockerコンテナ内のmysqlサーバーにmysqlコマンドで接続する場合は，以下のコマンドを実行する  
