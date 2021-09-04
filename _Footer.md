@@ -167,8 +167,8 @@ mkdir public/image
 vim Dockerfile
 ```
   Dockerfileの中身  
-  (URL)  
-
+  (URL)https://github.com/turkey014/BBS_2021/blob/main/Dockerfile  
+<br>
   Dockerfileを編集した後は、設定を反映させるためのコマンドを実行  
   (docker-compose up している場合は一度終了してから)  
 ```
@@ -187,8 +187,8 @@ vim docker-compose.yml
 vim nginx/conf.d/default.conf
 ```
   中身  
-  (URL)
-
+  (URL)https://github.com/turkey014/BBS_2021/blob/main/default.conf  
+<br>
 ## 5.データベースの設定
   dockerコンテナ内のmysqlサーバーにmysqlコマンドで接続する場合は，以下のコマンドを実行する  
 ```
@@ -214,7 +214,8 @@ ALTER TABLE `bbs_entries` ADD COLUMN image_filename TEXT DEFAULT NULL;
 vim public/bbs.php
 ```
   中身  
-  (URL)https://github.com/turkey014/BBS_2021/blob/main/public/bbs.php    
+  (URL)https://github.com/turkey014/BBS_2021/blob/main/public/bbs.php  
+<br>  
   editform.php(投稿した内容を編集するページ）を作成  
 ```
 vim public/editform.php
