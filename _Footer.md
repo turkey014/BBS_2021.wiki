@@ -294,6 +294,6 @@ vim public/editform.php
   (URL)
 
 
-
-  以上で作業は完了なので、docker-compose upを行い、  
+## 7.動作確認
+  docker-compose upを行い、  
   EC2インスタンスのIPアドレス/bbs.phpにアクセスして動作確認を行う。  
